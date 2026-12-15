@@ -1,0 +1,25 @@
+flowchart TB
+    subgraph PRES["CAPA DE PRESENTACIÓN (FlutterFlow / Flutter Multiplataforma)"]
+        A1["App Consumidor<br/>Catálogo, Checkout, QR Dinámico"]
+        A2["App Comercio<br/>Dashboard, Publicación, Escáner"]
+        A3["Custom Widgets & Hardware<br/>QR, Temporizador, Cámara, PWA"]
+    end
+
+    subgraph BAAS["CAPA DE LÓGICA, SEGURIDAD Y SERVICIOS (Firebase BaaS)"]
+        B1["Firebase Auth<br/>Google Sign-In + Email/Pass<br/>Control de Roles (RBAC)"]
+        B2["Cloud Firestore<br/>8 Colecciones en Tiempo Real<br/>(Incluye Transacciones)"]
+        B3["Firebase Storage<br/>8 Colecciones Multimedia<br/>(Logos, Fotos, Fachadas)"]
+    end
+
+    subgraph EXT["INTEGRACIONES EXTERNAS Y CONTROL DE VERSIONES"]
+        C1["APIs REST / JSON<br/>Geolocalización y Mapas"]
+        C2["Módulo QR (Externo)<br/>qr_flutter & mobile_scanner"]
+        C3["GitHub & CI/CD<br/>Control de Versiones (PRs)"]
+    end
+
+    A1 --> B1
+    A2 --> B2
+    A3 --> B3
+    B1 --> C1
+    B2 --> C2
+    B3 --> C3

@@ -1,0 +1,62 @@
+erDiagram
+    categories ||--o{ businesses : "clasifica"
+    businesses ||--o{ pickup_schedules : "configura"
+    users ||--o| businesses : "administra"
+    businesses ||--o{ packages : "publica"
+    businesses ||--o{ reviews : "recibe"
+    users ||--o{ orders : "realiza"
+    packages ||--o{ orders : "reserva"
+    orders ||--|| transactions : "registra pago"
+
+    users {
+        string uid PK
+        string email
+        string role
+        string display_name
+        float saved_kg
+    }
+    businesses {
+        string business_id PK
+        string owner_uid FK
+        string category_id FK
+        string name
+        float rating_avg
+    }
+    categories {
+        string category_id PK
+        string name
+        string icon_url
+    }
+    pickup_schedules {
+        string schedule_id PK
+        string business_id FK
+        string start_time
+        string end_time
+    }
+    packages {
+        string package_id PK
+        string business_id FK
+        int original_price
+        int rescue_price
+        int available_stock
+    }
+    orders {
+        string order_id PK
+        string user_id FK
+        string package_id FK
+        string qr_code
+        string status
+    }
+    transactions {
+        string tx_id PK
+        string order_id FK
+        int amount_crc
+        string payment_method
+        timestamp timestamp
+    }
+    reviews {
+        string review_id PK
+        string order_id FK
+        int rating
+        string comment
+    }

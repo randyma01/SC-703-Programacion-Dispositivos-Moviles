@@ -1,0 +1,5 @@
+flowchart LR
+    A["Inicio de Sesión<br/>Google Sign-In o Email/Pass"] --> B["Firebase Auth<br/>Valida credencial y genera UID"]
+    B --> C{"Lectura de Rol<br/>users/{uid}.role"}
+    C -->|consumer| D["Rol: Consumidor<br/>• Inicio y Explorar<br/>• Reserva y Checkout<br/>• Pedidos y QR<br/>• Perfil y Reseñas"]
+    C -->|business| E["Rol: Comercio<br/>• Panel del Comercio<br/>• Publicar Paquetes<br/>• Escáner QR Cámara<br/>• Métricas e Impacto"]

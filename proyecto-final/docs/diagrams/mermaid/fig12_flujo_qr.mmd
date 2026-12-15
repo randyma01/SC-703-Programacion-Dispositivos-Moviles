@@ -1,0 +1,6 @@
+flowchart LR
+    S1["1. Reserva y Pago<br/>Consumidor confirma compra"] --> S2["2. Transacción Atómica<br/>stock - 1<br/>Crea orders + transactions"]
+    S2 --> S3["3. Comprobante QR<br/>Genera QR único (order_id)<br/>y temporizador regresivo"]
+    S3 -->|"Retiro en mostrador"| S4["4. Escaneo en Local<br/>Comercio lee QR con<br/>cámara (mobile_scanner)"]
+    S4 --> S5["5. Validación Segura<br/>Verifica orden activa<br/>y bloquea doble canje"]
+    S5 --> S6["6. Entrega y Reseña<br/>Estado -> Entregado<br/>Habilita calificación 1-5★"]
